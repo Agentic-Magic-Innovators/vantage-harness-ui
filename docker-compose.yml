@@ -1,0 +1,17 @@
+version: "3.9"
+
+# Standalone harness UI (nginx static site).
+# Points at harness-core API; embeds telemetry via configured telemetry UI URL.
+#
+#   docker compose up -d --build
+#   http://localhost:50225
+
+services:
+  harness-ui:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "${VANTAGE_HARNESS_UI_PORT:-50225}:80"
+    environment:
+      VANTAGE_HARNESS_URL: http://localhost:50223
+      VANTAGE_TELEMETRY_URL: http://localhost:50224

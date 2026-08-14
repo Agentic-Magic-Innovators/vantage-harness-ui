@@ -1,0 +1,8 @@
+.telemetry-embed-host { min-height: 70vh; }
+.telemetry-embed-frame {
+  width: 100%;
+  min-height: 70vh;
+  border: 0;
+  border-radius: 12px;
+  background: var(--bg-card, #111);
+}
